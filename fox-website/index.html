@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Example website — Rose fox</title>
+  <style>
+    body { margin: 32px; font: 16px/1.6 Arial, sans-serif; color: #111; background: white; }
+    main { max-width: 680px; padding-bottom: 100px; }
+    nav a { margin-right: 18px; }
+    section { margin-top: 40px; }
+    button { font: inherit; padding: 6px 12px; cursor: pointer; }
+    .assistant { position: fixed; right: 12px; bottom: 0; width: 320px; max-width: calc(100vw - 24px); }
+    .assistant-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: white; font-size: 14px; }
+    .assistant-head button { border: 1px solid #999; background: white; padding: 1px 9px; }
+    iframe { width: 100%; height: min(540px, 76vh); border: 0; display: block; background: #f6f5f2; }
+    .saved { background: #f6f5f2; padding: 16px; text-align: center; }
+    .saved img { display: block; width: 100%; height: auto; }
+    .saved p { font-size: 13px; margin: 10px 0 0; }
+    #open { position: fixed; right: 20px; bottom: 20px; background: white; border: 1px solid #777; }
+    #mode { position: fixed; right: 20px; bottom: 0; transform: translateY(0); font-size: 12px; background: white; padding: 2px 6px; border: 1px solid #aaa; }
+    .note { font-size: 14px; color: #555; }
+    [hidden] { display: none !important; }
+    @media(max-width: 600px) { body { margin: 20px; } .assistant { right: 6px; max-width: calc(100vw - 12px); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Example website</h1>
+    <nav aria-label="Navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <p>This is just a plain example website.</p>
+    <p>Rose, our existing fox assistant, is in the bottom-right corner.</p>
+    <button id="show">Show Rose</button>
+    <section id="about"><h2>About</h2><p>A normal website with normal content. The focus here is the fox.</p></section>
+    <section id="services"><h2>Services</h2><ul><li>General enquiries</li><li>Information and support</li><li>Questions and answers</li></ul></section>
+    <section id="contact"><h2>Contact</h2><p>This is an example only. No bookings or business messages are sent.</p></section>
+    <p class="note">The live view opens the same saved Rose agent and uses its existing trial. No call starts automatically. The saved image remains available when the live trial ends.</p>
+  </main>
+  <aside id="assistant" class="assistant" aria-label="Rose fox assistant">
+    <div class="assistant-head"><span>Rose — our saved fox</span><button id="close" aria-label="Minimize Rose">×</button></div>
+    <div id="saved" class="saved"><img src="./fox.png" alt="The exact orange fox image used by the saved Rose agent"><p>The exact saved fox.</p></div>
+    <iframe id="agent" title="The existing Rose fox agent" allow="microphone; autoplay" referrerpolicy="no-referrer" hidden></iframe>
+  </aside>
+  <button id="open" hidden>Open Rose</button>
+  <button id="mode" hidden>Show saved image</button>
+  <script src="./page.js"></script>
+</body>
+</html>
