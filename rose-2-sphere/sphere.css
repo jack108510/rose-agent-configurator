@@ -1,0 +1,36 @@
+/* Replace only character-stage media; the saved Rose 2.0 shell stays unchanged. */
+.character-stage { display:grid; place-items:center; }
+.rose-original-sphere {
+  --rose-orb-color:#c96c49;
+  position:relative;
+  isolation:isolate;
+  width:164px;
+  height:164px;
+  overflow:hidden;
+  border-radius:50%;
+  background:var(--rose-orb-color);
+  border:1px solid color-mix(in srgb,var(--rose-orb-color) 35%,white);
+  box-shadow:0 0 0 1px rgba(255,222,201,.09),0 18px 42px color-mix(in srgb,var(--rose-orb-color) 22%,transparent),0 0 27px color-mix(in srgb,var(--rose-orb-color) 16%,transparent);
+  transform:translateY(-12px);
+  animation:rose-sphere-breathe 5s ease-in-out infinite;
+}
+.rose-original-sphere::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  /* Exact crop used by the original Rose reference appearance. */
+  background:url('./assets/rose-voice-reference.jpg') 50.93% 43.69% / 482.142857% auto;
+}
+.rose-original-sphere::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:conic-gradient(from 20deg,transparent,rgba(255,241,229,.15),transparent,color-mix(in srgb,var(--rose-orb-color) 6%,transparent),transparent);
+  opacity:.15;
+  animation:rose-sphere-light 9s linear infinite;
+}
+@keyframes rose-sphere-breathe { 50% { transform:translateY(-12px) scale(1.025); } }
+@keyframes rose-sphere-light { to { transform:rotate(1turn); } }
+@media(prefers-reduced-motion:reduce) { .rose-original-sphere,.rose-original-sphere::after { animation:none; } }

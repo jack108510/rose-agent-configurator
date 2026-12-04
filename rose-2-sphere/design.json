@@ -1,0 +1,9 @@
+{
+  "name": "Rose 2.0 \u2014 Original sphere",
+  "shellCssSha256": "747c8477b4a6b8becf27eeeb2e6094f19fd276334490a3a12405fe8991e1862b",
+  "shellUnchanged": true,
+  "character": "Original copper Rose sphere",
+  "sphereSource": "Existing Rose voice-reference image and existing CSS crop",
+  "sourceImageSha256": "981509527fe5ae6ce4d069893782d1a940dbd6e7cd6beefc249a90e89c506ba8",
+  "liveBackendConnected": false
+}

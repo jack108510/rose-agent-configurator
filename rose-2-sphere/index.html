@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example website — Rose 2.0 sphere</title>
+<style>
+body{margin:32px;font:16px/1.6 Arial,sans-serif;color:#111;background:#fff}main{max-width:680px;padding-bottom:100px}nav a{margin-right:18px}section{margin-top:40px}button{font:inherit;padding:6px 12px;cursor:pointer}.assistant{position:fixed;right:12px;bottom:0;width:320px;max-width:calc(100vw - 24px)}.assistant-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:white;font-size:14px}.assistant-head button{border:1px solid #999;background:white;padding:1px 9px}iframe{width:100%;height:min(540px,76vh);border:0;display:block;background:#f6f5f2}#open{position:fixed;right:20px;bottom:20px;background:white;border:1px solid #777}.note{font-size:14px;color:#555}[hidden]{display:none!important}@media(max-width:600px){body{margin:20px}.assistant{right:6px;max-width:calc(100vw - 12px)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Example website</h1>
+<nav aria-label="Navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<p>This is just a plain example website.</p>
+<p>The saved Rose 2.0 shell is in the bottom-right corner, with the original Rose sphere instead of the fox.</p>
+<button id="show">Show Rose</button>
+<section id="about"><h2>About</h2><p>A normal website with normal content. The focus here is Rose.</p></section>
+<section id="services"><h2>Services</h2><ul><li>General enquiries</li><li>Information and support</li><li>Questions and answers</li></ul></section>
+<section id="contact"><h2>Contact</h2><p>This is an example only. No bookings or business messages are sent.</p></section>
+<p class="note">Appearance preview. The call and chat controls are preserved; live voice and chat are not connected on this page.</p>
+</main>
+<aside id="assistant" class="assistant" aria-label="Rose sphere assistant"><div class="assistant-head"><span>Rose 2.0 — original sphere</span><button id="close" aria-label="Minimize Rose">×</button></div><iframe id="agent" title="Rose 2.0 with the original sphere" src="./widget.html"></iframe></aside>
+<button id="open" hidden>Open Rose</button>
+<script>const shell=document.getElementById('assistant'),open=document.getElementById('open');function showRose(){shell.hidden=false;open.hidden=true}document.getElementById('show').onclick=showRose;open.onclick=showRose;document.getElementById('close').onclick=()=>{shell.hidden=true;open.hidden=false};</script>
+</body>
+</html>
