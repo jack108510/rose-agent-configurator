@@ -1,0 +1,31 @@
+{
+  "name": "Rose 2.0 \u2014 Lumen motion orb",
+  "version": "1.0.0",
+  "designRole": "Dedicated motion-design specialist agent",
+  "shellUnchanged": true,
+  "shellCssSha256": "747c8477b4a6b8becf27eeeb2e6094f19fd276334490a3a12405fe8991e1862b",
+  "rendererSha256": "23a2923f014855a658673fd49480209cc1f785fcea3adace8784bc79161cc63f",
+  "renderer": "Procedural WebGL with static CSS fallback",
+  "defaultColor": "#d77952",
+  "states": [
+    "idle",
+    "listening",
+    "thinking",
+    "speaking"
+  ],
+  "reducedMotion": true,
+  "dprCap": 2,
+  "liveBackendConnected": false,
+  "checks": {
+    "voiceSize": [
+      280,
+      342
+    ],
+    "chatHeight": 406,
+    "animatedFrames": true,
+    "visibleColorChange": true,
+    "mobileOverflow": false,
+    "externalRequests": 0,
+    "pageErrors": []
+  }
+}
