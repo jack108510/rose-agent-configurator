@@ -37,3 +37,7 @@ Dependency-free WebGL 1, eighteen volume samples, nominal 30 fps, backing DPR ca
 Local Chrome verification: WebGL compiled with no GL errors; at device DPR 3 the backing buffer remained 352 × 352 for the 176 px element. Observed 36 draws in 1.2 seconds. All four states and color change worked. Speed zero, reduced motion and offscreen visibility stopped animation; destroy removed the canvas. Zero page errors and external requests. Physical iPhone GPU performance is not verified. The CSS fallback preserves the glass appearance but not volumetric motion.
 
 `orb-review.html` is an isolated motion review, not the production Rose shell. `orb-review-v2.png` records the approved visual direction.
+
+## Multicolor extension
+
+Three independently selected colors now flow across the volume and refracted body at the same time. The existing lighting, silhouette and state motion are retained. `setPalette(colors)` validates exactly three hex colors; `setColorMode("single"|"multicolor")` switches material treatment. Multicolor has a corresponding static CSS fallback and still respects reduced motion.
