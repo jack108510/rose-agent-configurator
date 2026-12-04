@@ -41,3 +41,7 @@ Local Chrome verification: WebGL compiled with no GL errors; at device DPR 3 the
 ## Multicolor extension
 
 Three independently selected colors now flow across the volume and refracted body at the same time. The existing lighting, silhouette and state motion are retained. `setPalette(colors)` validates exactly three hex colors; `setColorMode("single"|"multicolor")` switches material treatment. Multicolor has a corresponding static CSS fallback and still respects reduced motion.
+
+## Additional animation treatments
+
+Four optional styles extend liquid flow without changing the shell: Breathe (slow volumetric expansion and illumination), Orbit (rotating interior/reflection), Ripple (radial wave interference and restrained surface light) and Vortex (depth-dependent twist). A four-component shader blend eases between styles; state energy and palette remain independent. Reduced motion selects a static composition instead of running those transitions.

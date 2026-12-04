@@ -1,10 +1,10 @@
 {
   "name": "Rose 2.0 \u2014 Lumen motion orb",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "designRole": "Dedicated motion-design specialist agent",
   "shellUnchanged": true,
   "shellCssSha256": "747c8477b4a6b8becf27eeeb2e6094f19fd276334490a3a12405fe8991e1862b",
-  "rendererSha256": "4053aaf0c2178135998ac42d3c4775c50c2aad4702635347f1ecc563f7cb1189",
+  "rendererSha256": "92f7e0f5e4b476488d49d1c82125e4820414dd5ff3e12f4360834508e4c0b2cd",
   "renderer": "Procedural WebGL with static CSS fallback",
   "defaultColor": "#d77952",
   "states": [
@@ -28,7 +28,9 @@
     "externalRequests": 0,
     "pageErrors": [],
     "simultaneousMultipleColors": true,
-    "customPalette": true
+    "customPalette": true,
+    "animationStateCombinations": 20,
+    "distinctMotionStyles": 5
   },
   "colorModes": [
     "single",
@@ -45,5 +47,16 @@
     "Sunset",
     "Ocean",
     "Rose Gold"
+  ],
+  "animations": [
+    "flow",
+    "breathe",
+    "orbit",
+    "ripple",
+    "vortex"
+  ],
+  "previewSpeedRange": [
+    0.35,
+    1.8
   ]
 }
