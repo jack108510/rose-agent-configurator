@@ -1,0 +1,3 @@
+/* Replaceable character only. Approved Rose shell geometry remains unchanged. */
+.character-stage{display:grid;place-items:center}.character-stage>#circle-cluster{width:196px;height:184px;transform:translateY(-12px)}
+.rose-circle-cluster svg{display:block;width:100%;height:100%;overflow:visible}.rose-circle-cluster circle{stroke:#ffffff75;stroke-width:.65;paint-order:stroke;filter:drop-shadow(0 3px 3px #46508012)}
