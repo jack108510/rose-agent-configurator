@@ -1,6 +1,6 @@
 {
   "name": "Rose 2.0 \u2014 Lumen motion orb",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "designRole": "Dedicated motion-design specialist agent",
   "shellUnchanged": true,
   "shellCssSha256": "747c8477b4a6b8becf27eeeb2e6094f19fd276334490a3a12405fe8991e1862b",
@@ -33,7 +33,9 @@
     "distinctMotionStyles": 5,
     "originalFinishRestoresExactPixels": true,
     "backgroundGlassControls": true,
-    "darkSurfaceContrast": true
+    "darkSurfaceContrast": true,
+    "muteAlwaysVisible": true,
+    "muteAdapterContract": true
   },
   "colorModes": [
     "single",
@@ -77,5 +79,12 @@
     "backdrop",
     "backdropColor"
   ],
-  "baseShellSourceUnchanged": true
+  "baseShellSourceUnchanged": true,
+  "shellRevision": "2.0.1",
+  "controls": [
+    "microphone mute",
+    "call / hang up",
+    "chat"
+  ],
+  "shellGeometryPreserved": true
 }

@@ -25,3 +25,9 @@ Use `orb.setAnimation("flow"|"breathe"|"orbit"|"ripple"|"vortex")`; constructor 
 The optional `shell-appearance.css`/`shell-appearance.js` layer adds background tint, opacity, blur and sheen without editing the saved shell CSS, dimensions, rounded geometry or control layout. Choose Original Rose, Solid, Frosted glass, Liquid glass or Clear glass. Plain, soft-color and patterned backdrop previews make transparency and actual CSS backdrop blur visible inside the iframe. Original Rose restores the initial appearance exactly. Dark surfaces switch to lighter text and controls.
 
 Use `new RoseShellAppearance(companionElement)` and `.set({finish,color,opacity,blur,sheen,backdrop,backdropColor})`; inspect `.getOptions()`. Opacity and sheen are percentages; blur is 0–40px. This is CSS glass styling, not physical optical refraction. The iframe backdrop is an appearance preview rather than a claim that cross-origin content behind an iframe is blurred.
+
+## Microphone mute
+
+The microphone button is always visible in the existing left slot beside the call button. It toggles the next-call mute preference without requesting microphone permission. The icon and accessible label reflect muted/unmuted state. During a connected call it awaits the adapter’s actual `setMuted(boolean)` result before updating. Errors leave the prior state intact. The preference survives hang-up and view switches.
+
+`onCall` receives `muted`; adapters must apply it while acquiring their microphone stream, before transmitting audio, and return `setMuted(boolean)` for in-call control. The shell also applies the preference on adapter handoff. A requested muted call is stopped if its adapter cannot support muting. `Rose2.setMicrophoneMuted(boolean)`, `Rose2.getMicrophoneMuted()` and the `rose2:mutechange` event are available. This saved UI alone never accesses a microphone or starts provider calls.

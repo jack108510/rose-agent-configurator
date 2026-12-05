@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const defaults = Object.freeze({ name: 'Rose', imageUrl: './assets/fox.png', imageDescription: 'Rose character', greeting: "Ask a question or think out loud." });
   let character = { ...defaults, ...(window.ROSE_2_CONFIG || {}) };
-  let adapters = {}, session = null, connecting = false, busy = false, mode = 'voice';
+  let adapters = {}, session = null, connecting = false, busy = false, mode = 'voice', microphoneMuted = false, muteBusy = false;
   const history = [];
   const report = message => { $('status').textContent = message; $('status').hidden = !message; };
   const dispatch = (name, detail) => window.dispatchEvent(new CustomEvent('rose2:' + name, { detail }));
@@ -22,7 +22,7 @@
     const active = !!session;
     $('start').hidden = active; $('start').disabled = connecting;
     $('start').setAttribute('aria-label', connecting ? 'Connecting to ' + character.name : 'Call ' + character.name);
-    $('mic').hidden = !active; $('hangup').hidden = !active;
+    $('mic').hidden = false; $('mic').disabled = connecting || muteBusy; $('mic').classList.toggle('muted', microphoneMuted); $('mic').setAttribute('aria-pressed', String(microphoneMuted)); $('mic').setAttribute('aria-label', microphoneMuted ? 'Unmute microphone' : 'Mute microphone'); $('mic').title = microphoneMuted ? 'Unmute microphone' : 'Mute microphone'; $('hangup').hidden = !active;
     $('chat-send').disabled = busy || !adapters.onMessage || !$('chat-input').value.trim();
     $('companion').classList.toggle('in-call', active);
   }
@@ -59,19 +59,21 @@
     try { await owned?.end?.(); } catch { report('The voice connection could not confirm hang-up.'); }
     $('live-avatar').pause(); $('live-avatar').srcObject = null;
     $('live-avatar').hidden = true; $('idle-avatar').hidden = false;
-    $('mic').classList.remove('muted'); $('mic').setAttribute('aria-pressed', 'false');
     setStatus('Ready to talk'); update(); dispatch('callend', {});
   }
   async function startCall() {
     if (connecting || session) return;
     if (!adapters.onCall) { report('Voice is not connected in this saved interface.'); dispatch('callrequest', {}); return; }
     connecting = true; update(); report(''); setStatus('Connecting');
+    let next;
     try {
-      const next = await adapters.onCall({ setStatus, showLive, transcript, onEnd: endCall });
+      next = await adapters.onCall({ setStatus, showLive, transcript, onEnd: endCall, muted: microphoneMuted });
       if (!next || typeof next.end !== 'function') throw Error('The voice adapter must return an end() function.');
+      if (microphoneMuted && typeof next.setMuted !== 'function') throw Error('The connected voice provider does not support microphone muting.');
+      if (typeof next.setMuted === 'function') await next.setMuted(microphoneMuted);
       session = next; if (next.stream) showLive(next.stream);
       setStatus('Listening'); dispatch('callstart', {});
-    } catch (error) { report(error.message || 'Voice could not connect.'); setStatus('Ready to talk'); }
+    } catch (error) { if (next && session !== next) { try { await next.end?.(); } catch {} } report(error.message || 'Voice could not connect.'); setStatus('Ready to talk'); }
     finally { connecting = false; update(); }
   }
   async function changeMode(next) {
@@ -88,12 +90,25 @@
   $('captions').onclick = () => void changeMode('chat');
   $('back-to-voice').onclick = () => void changeMode('voice');
   $('chat-call').onclick = async () => { await changeMode('voice'); await startCall(); };
-  $('mic').onclick = async () => {
-    if (!session?.setMuted) return;
-    const muted = !$('mic').classList.contains('muted');
-    try { await session.setMuted(muted); $('mic').classList.toggle('muted', muted); $('mic').setAttribute('aria-pressed', String(muted)); $('mic').setAttribute('aria-label', muted ? 'Unmute microphone' : 'Mute microphone'); }
-    catch { report('The microphone could not be changed.'); }
-  };
+  async function setMicrophoneMuted(muted) {
+    if (typeof muted !== 'boolean') throw new TypeError('Microphone mute must be true or false.');
+    if (connecting || muteBusy) return false;
+    const owned = session;
+    muteBusy = true; update();
+    try {
+      if (owned) {
+        if (typeof owned.setMuted !== 'function') throw Error('This voice connection does not support microphone muting.');
+        await owned.setMuted(muted);
+        if (session !== owned) return false;
+      }
+      microphoneMuted = muted;
+      report(owned ? '' : muted ? 'Microphone will start muted.' : 'Microphone will start unmuted.');
+      dispatch('mutechange', { muted, connected: !!owned });
+      return true;
+    } catch (error) { report(error.message || 'The microphone could not be changed.'); return false; }
+    finally { muteBusy = false; update(); }
+  }
+  $('mic').onclick = () => void setMicrophoneMuted(!microphoneMuted);
   $('info').onclick = () => { const open = $('call-info').hidden; $('call-info').hidden = !open; $('info').setAttribute('aria-expanded', String(open)); };
   $('sound').onclick = () => void $('assistant-audio').play();
   $('chat-input').oninput = update;
@@ -115,7 +130,7 @@
     finally { busy = false; update(); $('chat-messages').parentElement.scrollTop = $('chat-messages').parentElement.scrollHeight; }
   };
   window.Rose2 = Object.freeze({
-    version: '2.0.0', setCharacter, setStatus, showLive, endCall,
+    version: '2.0.1', setCharacter, setStatus, showLive, endCall, setMicrophoneMuted, getMicrophoneMuted: () => microphoneMuted,
     showChat: () => changeMode('chat'), showVoice: () => changeMode('voice'),
     bind: next => { adapters = { ...adapters, ...next }; update(); },
     getCharacter: () => ({ ...character }),
